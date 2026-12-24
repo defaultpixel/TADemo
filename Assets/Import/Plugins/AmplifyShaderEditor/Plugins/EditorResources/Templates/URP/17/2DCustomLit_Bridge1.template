@@ -505,7 +505,6 @@ Shader /*ase_name*/ "Hidden/Universal/ASEBridgeTemplates/Sprite Custom Lit (Brid
 				UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
 				UNITY_SKINNED_VERTEX_COMPUTE(v);
 
-				SetUpSpriteInstanceProperties();
 				v.positionOS = UnityFlipSprite( v.positionOS, unity_SpriteProps.xy );
 
 				/*ase_vert_code:v=VertexInput;o=VertexOutput*/

@@ -205,7 +205,6 @@ Shader /*ase_name*/ "Hidden/Universal/Sprite Lit" /*end*/
 				UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
 				UNITY_SKINNED_VERTEX_COMPUTE(v);
 
-				SetUpSpriteInstanceProperties();
 				v.positionOS = UnityFlipSprite( v.positionOS, unity_SpriteProps.xy );
 
 				/*ase_vert_code:v=VertexInput;o=VertexOutput*/
@@ -371,7 +370,6 @@ Shader /*ase_name*/ "Hidden/Universal/Sprite Lit" /*end*/
 				UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
 				UNITY_SKINNED_VERTEX_COMPUTE(v);
 
-				SetUpSpriteInstanceProperties();
 				v.positionOS = UnityFlipSprite( v.positionOS, unity_SpriteProps.xy );
 
 				/*ase_vert_code:v=VertexInput;o=VertexOutput*/
@@ -524,7 +522,6 @@ Shader /*ase_name*/ "Hidden/Universal/Sprite Lit" /*end*/
 				UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
 				UNITY_SKINNED_VERTEX_COMPUTE(v);
 
-				SetUpSpriteInstanceProperties();
 				v.positionOS = UnityFlipSprite( v.positionOS, unity_SpriteProps.xy );
 
 				/*ase_vert_code:v=VertexInput;o=VertexOutput*/
@@ -686,7 +683,6 @@ Shader /*ase_name*/ "Hidden/Universal/Sprite Lit" /*end*/
 				UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
 				UNITY_SKINNED_VERTEX_COMPUTE(v);
 
-				SetUpSpriteInstanceProperties();
 				v.positionOS = UnityFlipSprite( v.positionOS, unity_SpriteProps.xy );
 
 				/*ase_vert_code:v=VertexInput;o=VertexOutput*/
@@ -849,7 +845,6 @@ Shader /*ase_name*/ "Hidden/Universal/Sprite Lit" /*end*/
 				UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
 				UNITY_SKINNED_VERTEX_COMPUTE(v);
 
-				SetUpSpriteInstanceProperties();
 				v.positionOS = UnityFlipSprite( v.positionOS, unity_SpriteProps.xy );
 
 				/*ase_vert_code:v=VertexInput;o=VertexOutput*/
@@ -977,7 +972,6 @@ Shader /*ase_name*/ "Hidden/Universal/Sprite Lit" /*end*/
 				UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
 				UNITY_SKINNED_VERTEX_COMPUTE(v);
 
-				SetUpSpriteInstanceProperties();
 				v.positionOS = UnityFlipSprite( v.positionOS, unity_SpriteProps.xy );
 
 				/*ase_vert_code:v=VertexInput;o=VertexOutput*/
