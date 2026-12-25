@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Cookbook_Ch04_RingProgress
+  m_Shader: {fileID: 4800000, guid: bf243bbe5c2f51641aabc270a8a1efe6, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: []
+    m_Ints: []
+    m_Floats:
+    - _Progress: 0.32
+    - _Radius: 0.62
+    - _Thickness: 0.16
+    m_Colors:
+    - _BgColor: {r: 0.079999976, g: 0.09999997, b: 0.11999995, a: 1}
+    - _ColorEnd: {r: 0.91, g: 0.45, b: 0.22999996, a: 1}
+    - _ColorStart: {r: 0.11999995, g: 0.62, b: 0.86, a: 1}
+    - _GlowColor: {r: 0.6, g: 0.35, b: 0.15, a: 1}
+    - _TrackColor: {r: 0.21999997, g: 0.25999996, b: 0.29999998, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
