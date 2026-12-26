@@ -77,10 +77,10 @@ namespace Study.Meridian
             float t=1-hammer/CometInterval;
             float recoil=Mathf.Sin(Mathf.PI*Mathf.Pow(t,.64f))*Mathf.Exp(-t*2.6f)*2.35f;
             var hand=Vector3.Lerp(new Vector3(.19f,-.219f,.446f),new Vector3(0,-.115f,.44f),ads);
-            hand+=sway+new Vector3(.058f*load+.12f*toss,.042f*recoil-.039f*load-.3f*toss-.091f*lean-.35f*holster,-.063f*recoil+.06f*load);
+            hand+=sway+new Vector3(.058f*load+.12f*toss,.042f*recoil+.036f*load-.3f*toss-.091f*lean-.35f*holster,-.063f*recoil+.127f*load);
             cannon.localScale=Vector3.one*scale;cannon.localPosition=hand*scale;
-            cannon.localRotation=Quaternion.Euler(-4*(1-ads)-(16-8*ads)*recoil-26*load+lean*12+holster*31,
-                -11*(1-ads)-24*load-19*lean+2*recoil,-8*(1-ads)+48*load+26*lean-6*recoil-16*holster);
+            cannon.localRotation=Quaternion.Euler(-4*(1-ads)-(16-8*ads)*recoil-14*load+lean*12+holster*31,
+                -11*(1-ads)-9*load-19*lean+2*recoil,-8*(1-ads)-34*load+26*lean-6*recoil-16*holster);
             float slide=Mathf.SmoothStep(0,1,(r-.15f)*6)*Mathf.SmoothStep(0,1,(.81f-r)*7);
             drum.localPosition=drumRest+new Vector3(-.154f,-.008f,-.034f)*slide;
             float advance=Mathf.SmoothStep(0,1,t*2.1f);

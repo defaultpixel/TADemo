@@ -30,10 +30,10 @@ namespace Study.Meridian
         const float Shield=90,HP=110,GrenadeCD=6,StormTime=4;
         static readonly Color Ion=new Color(.09f,1.95f,3.5f),Plasma=new Color(3.3f,.34f,.08f),Nova=new Color(1.3f,.47f,4.8f);
         static readonly Vector3 Up=Vector3.up;
-        float hp,shield,lastDamage,charge,grenade,throwTime,reload,automatic,heat,wound,marker,ads,bob,clock,super,nextRound;
+        float victoryDelay,hp,shield,lastDamage,charge,grenade,throwTime,reload,automatic,heat,wound,marker,ads,bob,clock,super,nextRound;
         float yaw,pitch,vertical,kick,kickSpeed,shake,stepSound,strafe,lean;
         Vector3 start,drift,walk;
-        bool started,crit,paused;
+        bool started,crit,paused,pendingThrow;
         int link,channel;
         Sentinel boss;
         readonly List<Sentinel> foes=new();
@@ -53,7 +53,7 @@ namespace Study.Meridian
             if(bank.TryGetValue("Hum",out var hum)){
                 var bg=gameObject.AddComponent<AudioSource>();bg.clip=hum;bg.loop=true;bg.volume=.085f;bg.Play();
             }
-            LoadComet();
+            LoadComet();FitSuit();
             SetupFx();
             foreach(var target in opening)target.gameObject.SetActive(false);
             Restart();
@@ -74,9 +74,9 @@ namespace Study.Meridian
             motor.enabled=false;motor.transform.SetPositionAndRotation(start,Quaternion.identity);motor.enabled=true;
             drift=walk=Vector3.zero;
             yaw=pitch=vertical=kick=kickSpeed=shake=stepSound=strafe=lean=0;
-            reload=heat=automatic=throwTime=grenade=super=wound=marker=ads=bob=clock=nextRound=0;
+            victoryDelay=reload=heat=automatic=throwTime=grenade=super=wound=marker=ads=bob=clock=nextRound=0;
             ResetWeapons();lastDamage=-10;hp=HP;shield=Shield;charge=100;
-            Round=Kills=Shots=Nades=Supers=0;link=0;Won=started=paused=false;
+            Round=Kills=Shots=Nades=Supers=0;link=0;Won=started=paused=pendingThrow=false;
             Wave();SetView(0);CursorState(false);
         }
         void Sound(string key,float volume,float speed=1,float pan=0,float delay=0){
@@ -91,10 +91,15 @@ namespace Study.Meridian
             var k=Keyboard.current;var m=Mouse.current;
             bool click=m!=null&&m.leftButton.wasPressedThisFrame;
             float dt=Mathf.Min(.05f,Time.deltaTime);
+            if(Inspect(k,m,dt))return;
             if(Won||Failed){
                 if(k!=null&&(k.rKey.wasPressedThisFrame||k.enterKey.wasPressedThisFrame)){Restart();return;}
                 clock+=dt;heat=Down(heat,dt);muzzleLight.intensity=0;if(cometLight)cometLight.intensity=0;shake=super=0;
-                foreach(var f in foes)if(!f.Alive)f.gameObject.SetActive(false);
+                victoryDelay=Down(victoryDelay,dt);
+                marker=Down(marker,dt);wound=Down(wound,dt);hammer=Down(hammer,dt);
+                ads=Down(ads,dt*6);SetView(dt);
+                foreach(var f in foes)if(!f.Alive)Wreck(f,dt);
+                rounds.Clear();
                 UpdateFx(dt);return;
             }
             if(started&&k!=null&&k.escapeKey.wasPressedThisFrame){paused=!paused;CursorState(!paused);return;}
@@ -149,14 +154,15 @@ namespace Study.Meridian
             if(cast&&charge>=99.99f&&super<=0){super=StormTime;charge=0;Supers++;Sound("Rift",.96f);link=0;}
             if(prime&&grenade<=0){
                 throwTime=.48f;grenade=GrenadeCD;Nades++;Sound("Launch",.53f,1.22f);
-                Toss();
+                pendingThrow=true;
             }
+            if(pendingThrow&&throwTime<=.336f){pendingThrow=false;Toss();}
             // The storm is independent of the weapon and never takes over the camera.
             if(super>0){SuperPulse();super=Down(super,dt);}
             Trigger(fire,click,manualReload);
             MoveEnemies(dt,true);Projectiles(dt);UpdateFx(dt);
             if(!Won&&!Failed&&nextRound<=0&&!foes.Exists(e=>e&&e.Alive)){
-                if(Round==3){Won=true;Sound("Shield",.54f);CursorState(false);}
+                if(Round==3){Won=true;victoryDelay=.97f;Sound("Shield",.54f);CursorState(false);}
                 else{nextRound=2.85f;shield=Shield;hp=Mathf.Min(HP,hp+55);grenade=0;charge=Mathf.Min(100,charge+20);Sound("Lock",.27f);}
             }
         }
@@ -175,13 +181,13 @@ namespace Study.Meridian
             sway=(sway+Vector3.ClampMagnitude(drift,.024f))*(1-ads);
             float scale=.54f;
             if(Physics.Raycast(Eye,Aim,out var obstruction,1.05f,1))scale=Mathf.Clamp(obstruction.distance*.6f,.178f,.54f);
-            if(sidearm){CometPose(sway,scale,r,load,toss,holster);return;}
+            if(sidearm){CometPose(sway,scale,r,load,toss,holster);Sleeve(dt,scale,r,toss);return;}
             var hand=Vector3.Lerp(new Vector3(.24f,-.254f,.494f),new Vector3(0,-.174f,.458f),ads);
-            hand+=sway+new Vector3(.09f*load+.17f*toss,-.05f*load-.26f*toss-.36f*holster-.07f*lean,-kick*.035f);
+            hand+=sway+new Vector3(.018f*load+.17f*toss,.085f*load-.26f*toss-.36f*holster-.07f*lean,-kick*.035f+.119f*load);
             gun.localScale=Vector3.one*scale;gun.localPosition=hand*scale;
-            gun.localRotation=Quaternion.Euler(-2.9f*(1-ads)-kick*2.5f-load*24+lean*13+holster*29,-8*(1-ads)-load*16-lean*23,-3*(1-ads)+load*54+lean*23);
-            cell.localPosition=new Vector3(-.088f,-.42f,0)*Mathf.Sin(Mathf.PI*Mathf.Clamp01((r-.23f)*1.9f));
-            glove.localPosition=cell.localPosition+new Vector3(.085f,-.018f,-.231f)*load+new Vector3(-.35f,.95f,.52f)*toss;
+            gun.localRotation=Quaternion.Euler(-2.9f*(1-ads)-kick*2.5f-load*15+lean*13+holster*29,-8*(1-ads)-load*5-lean*23,-3*(1-ads)-load*51+lean*23);
+            cell.localPosition=new Vector3(-.028f,-.303f,.015f)*Mathf.Sin(Mathf.PI*Mathf.Clamp01((r-.23f)*1.9f));
+            Sleeve(dt,scale,r,toss);
         }
     }
 }

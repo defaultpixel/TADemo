@@ -12,7 +12,11 @@ namespace Study.Meridian
         readonly List<LightPath> paths=new();
         readonly List<Mote> bits=new();
         readonly List<Pulse> pulses=new();
-        readonly List<LineRenderer> rails=new();
+        readonly List<Vector3> beamPos=new(1024);
+        readonly List<int> beamIndex=new(1536);
+        readonly List<Vector2> beamUV=new(1024);
+        readonly List<Color> beamTint=new(1024);
+        Mesh beams;
         readonly List<Vector3> verts=new(5000);
         readonly List<Color> tint=new(5000);
         readonly List<Vector2> tex=new(5000);
@@ -20,10 +24,16 @@ namespace Study.Meridian
         readonly List<Transform> shells=new();
         Transform effects,projector;
         Mesh sprites;
-        int count,rings;
+        int rings;
         Light blastLight;float flash;
         void SetupFx(){
             effects=new GameObject("Discharges").transform;effects.SetParent(transform,false);
+            SetupCinders();
+            var batch=new GameObject("Arc ribbons");batch.transform.SetParent(effects,false);
+            beams=new Mesh{name="Arc ribbons"};beams.MarkDynamic();
+            batch.AddComponent<MeshFilter>().sharedMesh=beams;
+            var ribbon=batch.AddComponent<MeshRenderer>();ribbon.sharedMaterial=line;
+            ribbon.shadowCastingMode=ShadowCastingMode.Off;ribbon.receiveShadows=false;
             var unit=Resources.Load<GameObject>("Meridian07/Storm");
             if(unit)projector=Instantiate(unit,effects,false).transform;
             sprites=new Mesh{name="Ion stream"};sprites.MarkDynamic();effects.gameObject.AddComponent<MeshFilter>().sharedMesh=sprites;
@@ -33,18 +43,25 @@ namespace Study.Meridian
         }
         void ResetFx(){
             if(projector)projector.gameObject.SetActive(false);
-            hitscan.Clear();paths.Clear();pulses.Clear();rounds.Clear();bits.Clear();sprites.Clear();flash=0;blastLight.intensity=0;
-            foreach(var l in rails)l.enabled=false;
+            debris.Clear();ash.Clear();hitscan.Clear();paths.Clear();pulses.Clear();rounds.Clear();bits.Clear();sprites.Clear();flash=0;blastLight.intensity=0;
+            beams.Clear();
             foreach(var t in shells)t.gameObject.SetActive(false);
         }
         void Trace(Vector3 a,Vector3 b,float width,float duration,Color c){
             paths.Add(new LightPath{a=a,b=b,width=width,total=duration,life=duration,c=c});
         }
         void Arc(Vector3 a,Vector3 b,Color c){
-            Vector3 prev=a;
-            for(int i=1;i<=9;i++){
-                var p=i==9?b:Vector3.Lerp(a,b,i/9f)+Random.insideUnitSphere*Mathf.Min(.56f,(b-a).magnitude*.041f);
-                Trace(prev,p,.071f,.149f,c);prev=p;
+            Vector3 prev=a;float span=(b-a).magnitude;
+            int sections=Mathf.Clamp(Mathf.CeilToInt(span*.84f),5,19);
+            for(int i=1;i<=sections;i++){
+                float t=i/(float)sections;
+                Vector3 p=Vector3.Lerp(a,b,t)+Random.insideUnitSphere*Mathf.Min(.55f,span*.047f)*Mathf.Sin(t*Mathf.PI);
+                Trace(prev,p,.044f,.148f,c);Trace(prev,p,.013f,.093f,Color.white);
+                if(i%4==0&&t<.93f){
+                    var split=p+(b-a)*.048f+Random.onUnitSphere*.26f;
+                    Trace(p,split,.024f,.096f,c);Trace(split,split+Random.onUnitSphere*.43f,.012f,.077f,Ion);
+                }
+                prev=p;
             }
         }
         void Scatter(Vector3 p,Vector3 dir,float length,Color c,int n,float duration){
@@ -58,16 +75,22 @@ namespace Study.Meridian
             pulses.Add(new Pulse{p=p,radius=r,c=c});
             Scatter(p,Up,r*.86f,c,r>3?66:34,.69f);
             if(!light)return;
+            for(int i=0;i<5;i++){
+                var dir=Random.onUnitSphere;
+                Eject(Smoke,p+dir*r*.094f,dir*r*.29f+Up*1.06f,Mathf.Min(1.65f,r*.47f),.87f,c,.66f);
+            }
+            if(p.y<r+1)Eject(Ring,new Vector3(p.x,.063f,p.z),Vector3.zero,r*1.18f,.62f,c);
             blastLight.transform.position=p+Up;blastLight.color=c/c.maxColorComponent;flash=.41f;
         }
         void Streak(Vector3 a,Vector3 b,float width,Color c,float intensity){
-            if(count==rails.Count){
-                var l=new GameObject("Trace").AddComponent<LineRenderer>();l.transform.SetParent(effects);
-                l.sharedMaterial=line;l.positionCount=2;l.useWorldSpace=true;l.receiveShadows=false;l.shadowCastingMode=ShadowCastingMode.Off;rails.Add(l);
-            }
-            var rail=rails[count++];rail.enabled=true;
-            rail.SetPosition(0,a);rail.SetPosition(1,b);rail.startWidth=width*.44f;rail.endWidth=width;
-            c.a=intensity;rail.startColor=c;rail.endColor=c;
+            Vector3 side=Vector3.Cross(b-a,Eye-a);
+            if(side.sqrMagnitude<1e-10f)side=sight.transform.up;
+            side=side.normalized*(width*.5f);c.a=intensity;
+            int j=beamPos.Count;
+            beamPos.Add(a-side*.44f);beamPos.Add(b-side);beamPos.Add(b+side);beamPos.Add(a+side*.44f);
+            beamUV.Add(Vector2.zero);beamUV.Add(Vector2.right);beamUV.Add(Vector2.one);beamUV.Add(Vector2.up);
+            for(int i=0;i<4;i++)beamTint.Add(c);
+            beamIndex.Add(j);beamIndex.Add(j+1);beamIndex.Add(j+2);beamIndex.Add(j);beamIndex.Add(j+2);beamIndex.Add(j+3);
         }
         void Sprite(Vector3 p,float r,Color c,float strength,Vector3 velocity=default){
             Vector3 y=sight.transform.up*r,x=sight.transform.right*r;
@@ -88,30 +111,45 @@ namespace Study.Meridian
         }
         void UpdateFx(float dt){
             for(int j=hitscan.Count-1;j>=0;j--)if(clock-hitscan[j].time>.55f)hitscan.RemoveAt(j);
-            count=rings=0;verts.Clear();tex.Clear();tint.Clear();indices.Clear();
+            Cinders(dt);
+            beamPos.Clear();beamIndex.Clear();beamUV.Clear();beamTint.Clear();
+            rings=0;verts.Clear();tex.Clear();tint.Clear();indices.Clear();
             flash=Down(flash,dt);blastLight.intensity=flash*flash*528;
             if(sidearm)cometLight.intensity=heat*148;else muzzleLight.intensity=heat*136;
             if(heat>0){
                 var tip=ActiveBore;
-                Sprite(tip.position,sidearm?.178f:.147f,ShotTint,heat*21);
+                Sprite(tip.position,sidearm?.107f:.089f,ShotTint,heat*13);
                 Streak(tip.position,tip.position+tip.forward*(sidearm?.39f:.28f),sidearm?.138f:.094f,ShotTint,heat*18);
                 if(sidearm)Sprite(tip.position,.087f,Color.white,heat*25);
             }
             foreach(var f in foes){
                 if(!f||!f.Alive)continue;
-                float glowSize=f.Boss?.59f:f.Air?.23f:.32f;
+                float glowSize=f.Boss?.43f:f.Air?.226f:.235f;
                 Sprite(f.core.position,glowSize*(1.71f+f.wind),Plasma,.47f+f.wind);
                 Sprite(f.core.position,glowSize*.73f,Color.white,1.65f);
                 if(f.flash>0)Sprite(f.core.position,glowSize*2.3f,Ion,f.flash*6.4f);
-                if(f.Air)Sprite(f.Center-Up*.66f,.47f,Plasma,.41f);
+                if(f.Air){
+                    for(int i=0;i<2;i++){
+                        Vector3 nozzle=f.Center+f.transform.right*(i==0?-.77f:.77f)-Up*.161f;
+                        Streak(nozzle-Up*(.45f+.12f*Mathf.Sin(f.age*36)),nozzle,.25f,Plasma,.41f);
+                        Sprite(nozzle,.222f,Amber,.64f);
+                    }
+                }
+                if(f.Kick>.11f)Sprite(f.cannons[(f.volley+1)%2].position,.51f,Amber,f.Kick*2.3f);
                 if(f.wind>0){
                     var a=f.cannons[f.volley%f.cannons.Length].position;
-                    Sprite(a,.31f+.37f*f.wind,Plasma,1.16f);
+                    float t=f.Ignition;
+                    Sprite(a,.14f+t*.5f,Plasma,.78f+t);
+                    for(int i=0;i<5;i++){
+                        float angle=clock*10+i*Mathf.PI*.4f;
+                        Vector3 u=sight.transform.right*Mathf.Cos(angle)+sight.transform.up*Mathf.Sin(angle);
+                        Streak(a+u*(1-t)*.64f,a+u*.061f,.032f,Amber,.72f);
+                    }
                     if(f.Boss||f.wind<.25f)Streak(a,f.aim,.022f,Plasma,.37f);
                 }
             }
             foreach(var b in rounds){
-                Color c=b.grenade?Ion:Plasma;float r=b.boss?.69f:.44f;
+                Color c=b.grenade?Ion:Plasma;float r=b.boss?.52f:.319f;
                 Sprite(b.p,r,c,1);Sprite(b.p,r*.41f,Color.white,2);
                 Streak(b.p-b.v*.106f,b.p,r*.384f,c,.94f);
                 if(b.grenade)Bubble(b.p,.27f);
@@ -162,13 +200,17 @@ namespace Study.Meridian
                     Sprite(p,.17f+.13f*t,b.c,(1-t)*.76f,v*.19f);
                 }
             }
-            for(int i=0;i<240;i++){
+            for(int i=0;i<192;i++){
                 float x=Mathf.Repeat(17.87f*i+clock*.72f,43)-21.5f;
                 float y=Mathf.Repeat(i*5.872f-clock*.61f,12);
                 float z=Mathf.Repeat(9.432f*i+clock*.19f,44)-19;
                 Sprite(new Vector3(x,y,z),.027f,new Color(.78f,.92f,1),.62f);
             }
-            for(int i=count;i<rails.Count;i++)rails[i].enabled=false;
+            beams.Clear();
+            if(beamPos.Count>0){
+                beams.SetVertices(beamPos);beams.SetUVs(0,beamUV);beams.SetColors(beamTint);
+                beams.SetTriangles(beamIndex,0,true);
+            }
             for(int i=rings;i<shells.Count;i++)shells[i].gameObject.SetActive(false);
             sprites.Clear();if(verts.Count>0){sprites.SetVertices(verts);sprites.SetUVs(0,tex);sprites.SetColors(tint);sprites.SetTriangles(indices,0,true);}
         }

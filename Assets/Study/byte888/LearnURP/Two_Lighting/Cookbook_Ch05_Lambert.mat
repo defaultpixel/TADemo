@@ -7,8 +7,8 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Cookbook_Ch04_Patterns
-  m_Shader: {fileID: 4800000, guid: fa90844301da34e44b2ed6f3f7c71524, type: 3}
+  m_Name: Cookbook_Ch05_Lambert
+  m_Shader: {fileID: 4800000, guid: baeb64ce8c833a94eb1225db2132728c, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -25,12 +25,8 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _Angle: 0
-    - _Duty: 0.5
-    - _Pattern: 0
-    - _Scale: 8
+    - _AmbientStrength: 1
     m_Colors:
-    - _ColorA: {r: 0.11999995, g: 0.41999996, b: 0.56, a: 1}
-    - _ColorB: {r: 0.96, g: 0.93, b: 0.86, a: 1}
+    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

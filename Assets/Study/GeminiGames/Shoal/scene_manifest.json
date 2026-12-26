@@ -1,0 +1,1568 @@
+{
+  "actors": [
+    {
+      "label": "01  |  Evening  18.15",
+      "class": "CameraActor",
+      "folder": "Shiomi/Stage",
+      "location_cm": [
+        0.0,
+        0.0,
+        860.0
+      ],
+      "rotation_deg": [
+        1.9889665526918877e-16,
+        1.9227790832519527,
+        -34.438987731933594
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "fov": 59.48976135253906,
+      "aspect": 1.7777777910232544
+    },
+    {
+      "label": "Exposure",
+      "class": "PostProcessVolume",
+      "folder": "Shiomi/Stage",
+      "location_cm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false
+    },
+    {
+      "label": "West sun",
+      "class": "DirectionalLight",
+      "folder": "Shiomi/Stage",
+      "location_cm": [
+        2000.0,
+        -2000.0,
+        3200.0
+      ],
+      "rotation_deg": [
+        8.194807509022311e-16,
+        -13.999999999999995,
+        -119.99999999999994
+      ],
+      "scale": [
+        2.5,
+        2.5,
+        2.5
+      ],
+      "hidden": false,
+      "intensity": 2.200000047683716,
+      "color_rgb": [
+        255,
+        231,
+        216
+      ],
+      "temp": 6500.0,
+      "use_temp": false
+    },
+    {
+      "label": "Start",
+      "class": "PlayerStart",
+      "folder": "Shiomi/Stage",
+      "location_cm": [
+        0.0,
+        0.0,
+        600.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false
+    },
+    {
+      "label": "Clouds",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Landscape",
+      "location_cm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_Clouds",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_Clouds",
+      "materials": [
+        "M_Evening"
+      ],
+      "cast_shadow": false,
+      "hidden_in_scene_capture": false
+    },
+    {
+      "label": "Ocean",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Landscape",
+      "location_cm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_Ocean",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_Ocean",
+      "materials": [
+        "M_Shoal"
+      ],
+      "cast_shadow": false,
+      "hidden_in_scene_capture": true
+    },
+    {
+      "label": "Tower",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Station",
+      "location_cm": [
+        3733.0,
+        -3779.9999999999995,
+        700.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_Tower",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_Tower",
+      "materials": [
+        "M_Patina"
+      ],
+      "cast_shadow": true,
+      "hidden_in_scene_capture": false
+    },
+    {
+      "label": "Clockworks",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Station",
+      "location_cm": [
+        3733.0,
+        -3779.9999999999995,
+        1685.0000000000002
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_Clockworks",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_Clockworks",
+      "materials": [
+        "M_Patina"
+      ],
+      "cast_shadow": true,
+      "hidden_in_scene_capture": false
+    },
+    {
+      "label": "Signboard",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Station",
+      "location_cm": [
+        3447.9999999999995,
+        -3779.9999999999995,
+        1200.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_Signboard",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_Signboard",
+      "materials": [
+        "M_Patina"
+      ],
+      "cast_shadow": true,
+      "hidden_in_scene_capture": false
+    },
+    {
+      "label": "MainHall",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Station",
+      "location_cm": [
+        4868.0,
+        -4200.0,
+        700.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_MainHall",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_MainHall",
+      "materials": [
+        "M_Patina"
+      ],
+      "cast_shadow": true,
+      "hidden_in_scene_capture": false
+    },
+    {
+      "label": "Arcade",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Station",
+      "location_cm": [
+        5500.0,
+        -3600.0,
+        700.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_Arcade",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_Arcade",
+      "materials": [
+        "M_Patina"
+      ],
+      "cast_shadow": true,
+      "hidden_in_scene_capture": false
+    },
+    {
+      "label": "Wall",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Masonry",
+      "location_cm": [
+        3700.0,
+        -3140.0,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_Wall",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_Wall",
+      "materials": [
+        "M_Patina"
+      ],
+      "cast_shadow": true,
+      "hidden_in_scene_capture": false
+    },
+    {
+      "label": "Viaduct",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Masonry",
+      "location_cm": [
+        8400.0,
+        -3100.0,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_Viaduct",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_Viaduct",
+      "materials": [
+        "M_Patina"
+      ],
+      "cast_shadow": true,
+      "hidden_in_scene_capture": false
+    },
+    {
+      "label": "Platform",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Masonry",
+      "location_cm": [
+        3500.0,
+        -3600.0,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_Platform",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_Platform",
+      "materials": [
+        "M_Patina"
+      ],
+      "cast_shadow": true,
+      "hidden_in_scene_capture": false
+    },
+    {
+      "label": "Steps",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Masonry",
+      "location_cm": [
+        2700.0,
+        -3700.0,
+        200.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_Steps",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_Steps",
+      "materials": [
+        "M_Patina"
+      ],
+      "cast_shadow": true,
+      "hidden_in_scene_capture": false
+    },
+    {
+      "label": "Tunnel",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Masonry",
+      "location_cm": [
+        12300.0,
+        -4100.0,
+        600.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_Tunnel",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_Tunnel",
+      "materials": [
+        "M_Patina"
+      ],
+      "cast_shadow": true,
+      "hidden_in_scene_capture": false
+    },
+    {
+      "label": "Tracks",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Rail",
+      "location_cm": [
+        6800.0,
+        -3360.0,
+        568.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_Tracks",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_Tracks",
+      "materials": [
+        "M_Patina"
+      ],
+      "cast_shadow": true,
+      "hidden_in_scene_capture": false
+    },
+    {
+      "label": "Catenary",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Rail",
+      "location_cm": [
+        7200.0,
+        -3600.0,
+        600.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_Catenary",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_Catenary",
+      "materials": [
+        "M_Patina"
+      ],
+      "cast_shadow": true,
+      "hidden_in_scene_capture": false
+    },
+    {
+      "label": "Railcar_A",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Rail",
+      "location_cm": [
+        5160.5,
+        -3354.9999999999995,
+        590.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_Railcar_A",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_Railcar_A",
+      "materials": [
+        "M_Patina"
+      ],
+      "cast_shadow": true,
+      "hidden_in_scene_capture": false
+    },
+    {
+      "label": "Railcar_B",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Rail",
+      "location_cm": [
+        7043.5,
+        -3354.9999999999995,
+        590.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_Railcar_B",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_Railcar_B",
+      "materials": [
+        "M_Patina"
+      ],
+      "cast_shadow": true,
+      "hidden_in_scene_capture": false
+    },
+    {
+      "label": "Pantographs",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Rail",
+      "location_cm": [
+        5300.0,
+        -3300.0,
+        1000.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_Pantographs",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_Pantographs",
+      "materials": [
+        "M_Patina"
+      ],
+      "cast_shadow": true,
+      "hidden_in_scene_capture": false
+    },
+    {
+      "label": "Sodium lamp",
+      "class": "PointLight",
+      "folder": "Shiomi/Practical",
+      "location_cm": [
+        2552.0,
+        -3504.0,
+        587.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "intensity": 99.0,
+      "radius": 430.0,
+      "color_rgb": [
+        255,
+        131,
+        59
+      ]
+    },
+    {
+      "label": "Sodium lamp",
+      "class": "PointLight",
+      "folder": "Shiomi/Practical",
+      "location_cm": [
+        3125.0,
+        -3508.0,
+        600.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "intensity": 3.0,
+      "radius": 430.0,
+      "color_rgb": [
+        255,
+        131,
+        59
+      ]
+    },
+    {
+      "label": "Sodium lamp",
+      "class": "PointLight",
+      "folder": "Shiomi/Practical",
+      "location_cm": [
+        2890.0,
+        -3919.0,
+        972.9999999999999
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "intensity": 2.0,
+      "radius": 430.0,
+      "color_rgb": [
+        255,
+        131,
+        59
+      ]
+    },
+    {
+      "label": "Sodium lamp",
+      "class": "PointLight",
+      "folder": "Shiomi/Practical",
+      "location_cm": [
+        3961.0,
+        -3604.0,
+        977.9999999999999
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "intensity": 65.0,
+      "radius": 430.0,
+      "color_rgb": [
+        255,
+        131,
+        59
+      ]
+    },
+    {
+      "label": "TimberJetty",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Harbor",
+      "location_cm": [
+        2200.0,
+        -3600.0,
+        200.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_TimberJetty",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_TimberJetty",
+      "materials": [
+        "M_Patina"
+      ],
+      "cast_shadow": true,
+      "hidden_in_scene_capture": false
+    },
+    {
+      "label": "Kestrel",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Harbor",
+      "location_cm": [
+        3220.0000000000005,
+        -3347.9999999999995,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_Kestrel",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_Kestrel",
+      "materials": [
+        "M_MooredHull"
+      ],
+      "cast_shadow": true,
+      "hidden_in_scene_capture": false
+    },
+    {
+      "label": "Petrel",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Harbor",
+      "location_cm": [
+        11520.0,
+        -1280.0,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_Petrel",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_Petrel",
+      "materials": [
+        "M_MooredHull"
+      ],
+      "cast_shadow": true,
+      "hidden_in_scene_capture": false
+    },
+    {
+      "label": "Buoys",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Harbor",
+      "location_cm": [
+        6157.0,
+        -1773.0,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_Buoys",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_Buoys",
+      "materials": [
+        "M_FloatingBuoy"
+      ],
+      "cast_shadow": true,
+      "hidden_in_scene_capture": false
+    },
+    {
+      "label": "LightStation",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Beacon",
+      "location_cm": [
+        21800.0,
+        -3700.0,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_LightStation",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_LightStation",
+      "materials": [
+        "M_Patina"
+      ],
+      "cast_shadow": true,
+      "hidden_in_scene_capture": false
+    },
+    {
+      "label": "KeepersHouse",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Beacon",
+      "location_cm": [
+        20500.0,
+        -4000.0,
+        100.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_KeepersHouse",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_KeepersHouse",
+      "materials": [
+        "M_Patina"
+      ],
+      "cast_shadow": true,
+      "hidden_in_scene_capture": false
+    },
+    {
+      "label": "Breakwater",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Beacon",
+      "location_cm": [
+        20100.0,
+        -3600.0,
+        100.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_Breakwater",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_Breakwater",
+      "materials": [
+        "M_Patina"
+      ],
+      "cast_shadow": true,
+      "hidden_in_scene_capture": false
+    },
+    {
+      "label": "FarIslands",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Landscape",
+      "location_cm": [
+        36754.346249999995,
+        -23319.278035714284,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_FarIslands",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_FarIslands",
+      "materials": [
+        "M_Patina"
+      ],
+      "cast_shadow": true,
+      "hidden_in_scene_capture": false
+    },
+    {
+      "label": "EastRidge",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Landscape",
+      "location_cm": [
+        15377.6805,
+        -9756.5715,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_EastRidge",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_EastRidge",
+      "materials": [
+        "M_Patina"
+      ],
+      "cast_shadow": true,
+      "hidden_in_scene_capture": false
+    },
+    {
+      "label": "EastRidge_Timber",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Landscape",
+      "location_cm": [
+        15377.6805,
+        -9756.5715,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_EastRidge_Timber",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_EastRidge_Timber",
+      "materials": [
+        "M_CoastalForest"
+      ],
+      "cast_shadow": false,
+      "hidden_in_scene_capture": false
+    },
+    {
+      "label": "Cape",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Landscape",
+      "location_cm": [
+        12758.40525,
+        -8094.7378928571425,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_Cape",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_Cape",
+      "materials": [
+        "M_Patina"
+      ],
+      "cast_shadow": true,
+      "hidden_in_scene_capture": false
+    },
+    {
+      "label": "Cape_Timber",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Landscape",
+      "location_cm": [
+        12758.40525,
+        -8094.7378928571425,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_Cape_Timber",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_Cape_Timber",
+      "materials": [
+        "M_CoastalForest"
+      ],
+      "cast_shadow": false,
+      "hidden_in_scene_capture": false
+    },
+    {
+      "label": "CoastalPines",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Landscape",
+      "location_cm": [
+        4100.0,
+        -6400.0,
+        2300.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_CoastalPines",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_CoastalPines",
+      "materials": [
+        "M_CoastalForest"
+      ],
+      "cast_shadow": false,
+      "hidden_in_scene_capture": false
+    },
+    {
+      "label": "StationGarden",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Landscape",
+      "location_cm": [
+        3000.0,
+        -3900.0,
+        700.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_StationGarden",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_StationGarden",
+      "materials": [
+        "M_Patina"
+      ],
+      "cast_shadow": true,
+      "hidden_in_scene_capture": false
+    },
+    {
+      "label": "Leaves",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Landscape",
+      "location_cm": [
+        3200.0,
+        -3900.0,
+        800.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_Leaves",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_Leaves",
+      "materials": [
+        "M_CoastalForest"
+      ],
+      "cast_shadow": false,
+      "hidden_in_scene_capture": false
+    },
+    {
+      "label": "Gulls",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Landscape",
+      "location_cm": [
+        14000.0,
+        -10500.0,
+        5300.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_Gulls",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_Gulls",
+      "materials": [
+        "M_Patina"
+      ],
+      "cast_shadow": true,
+      "hidden_in_scene_capture": false
+    },
+    {
+      "label": "LowerWard",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Village",
+      "location_cm": [
+        2800.0,
+        -4800.0,
+        700.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_LowerWard",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_LowerWard",
+      "materials": [
+        "M_Patina"
+      ],
+      "cast_shadow": true,
+      "hidden_in_scene_capture": false
+    },
+    {
+      "label": "HighStreet",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Village",
+      "location_cm": [
+        3700.0,
+        -5400.0,
+        1100.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_HighStreet",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_HighStreet",
+      "materials": [
+        "M_Patina"
+      ],
+      "cast_shadow": true,
+      "hidden_in_scene_capture": false
+    },
+    {
+      "label": "HillRoad",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Village",
+      "location_cm": [
+        3600.0,
+        -5400.0,
+        1400.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_HillRoad",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_HillRoad",
+      "materials": [
+        "M_Patina"
+      ],
+      "cast_shadow": true,
+      "hidden_in_scene_capture": false
+    },
+    {
+      "label": "PlatformFurniture",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Station",
+      "location_cm": [
+        3800.0,
+        -3500.0,
+        700.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_PlatformFurniture",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_PlatformFurniture",
+      "materials": [
+        "M_Patina"
+      ],
+      "cast_shadow": true,
+      "hidden_in_scene_capture": false
+    },
+    {
+      "label": "CanopyTrim",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Station",
+      "location_cm": [
+        4300.0,
+        -3500.0,
+        1100.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_CanopyTrim",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_CanopyTrim",
+      "materials": [
+        "M_Patina"
+      ],
+      "cast_shadow": true,
+      "hidden_in_scene_capture": false
+    },
+    {
+      "label": "QuayFixtures",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Masonry",
+      "location_cm": [
+        5700.0,
+        -3100.0,
+        200.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_QuayFixtures",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_QuayFixtures",
+      "materials": [
+        "M_Patina"
+      ],
+      "cast_shadow": true,
+      "hidden_in_scene_capture": false
+    },
+    {
+      "label": "Baskets",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Harbor",
+      "location_cm": [
+        2100.0,
+        -3600.0,
+        200.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_Baskets",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_Baskets",
+      "materials": [
+        "M_Patina"
+      ],
+      "cast_shadow": true,
+      "hidden_in_scene_capture": false
+    },
+    {
+      "label": "Hedgerow",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Landscape",
+      "location_cm": [
+        2600.0,
+        -4000.0,
+        700.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_Hedgerow",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_Hedgerow",
+      "materials": [
+        "M_CoastalForest"
+      ],
+      "cast_shadow": false,
+      "hidden_in_scene_capture": false
+    },
+    {
+      "label": "HeadlandThicket",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Landscape",
+      "location_cm": [
+        15800.0,
+        -4300.0,
+        300.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_HeadlandThicket",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_HeadlandThicket",
+      "materials": [
+        "M_CoastalForest"
+      ],
+      "cast_shadow": false,
+      "hidden_in_scene_capture": false
+    },
+    {
+      "label": "Time",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Graphic",
+      "location_cm": [
+        198.52088939590453,
+        -340.66336563774854,
+        973.8501468997118
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_Time",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_Time",
+      "materials": [
+        "M_Time"
+      ],
+      "cast_shadow": false,
+      "hidden_in_scene_capture": true
+    },
+    {
+      "label": "Water reflection",
+      "class": "SceneCapture2D",
+      "folder": "Shiomi/Stage",
+      "location_cm": [
+        0.0,
+        0.0,
+        -860.0
+      ],
+      "rotation_deg": [
+        -0.0,
+        9.000000000000004,
+        -34.4389877319336
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "fov": 68.0
+    },
+    {
+      "label": "Sandbank",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Seabed",
+      "location_cm": [
+        3700.0,
+        -1900.0,
+        -100.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_Sandbank",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_Sandbank",
+      "materials": [
+        "M_Seabed"
+      ],
+      "cast_shadow": false,
+      "hidden_in_scene_capture": true
+    },
+    {
+      "label": "ReefStones",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Seabed",
+      "location_cm": [
+        3000.0,
+        -1900.0,
+        -100.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_ReefStones",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_ReefStones",
+      "materials": [
+        "M_Seabed"
+      ],
+      "cast_shadow": false,
+      "hidden_in_scene_capture": true
+    },
+    {
+      "label": "Eelgrass",
+      "class": "StaticMeshActor",
+      "folder": "Shiomi/Seabed",
+      "location_cm": [
+        2900.0,
+        -1800.0,
+        -100.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": false,
+      "mesh": "SM_Eelgrass",
+      "mesh_path": "/Game/Shiomi/Meshes/SM_Eelgrass",
+      "materials": [
+        "M_Seabed"
+      ],
+      "cast_shadow": false,
+      "hidden_in_scene_capture": true
+    }
+  ],
+  "meshes": {
+    "SM_Arcade": 127808,
+    "SM_Baskets": 195504,
+    "SM_Breakwater": 874240,
+    "SM_Buoys": 28800,
+    "SM_CanopyTrim": 159328,
+    "SM_Cape": 221440,
+    "SM_Cape_Timber": 86960,
+    "SM_Catenary": 75136,
+    "SM_Clockworks": 295392,
+    "SM_Clouds": 25456,
+    "SM_CoastalPines": 92496,
+    "SM_EastRidge": 627536,
+    "SM_EastRidge_Timber": 243136,
+    "SM_Eelgrass": 546000,
+    "SM_FarIslands": 1092368,
+    "SM_Gulls": 26400,
+    "SM_HeadlandThicket": 55776,
+    "SM_Hedgerow": 64736,
+    "SM_HighStreet": 454944,
+    "SM_HillRoad": 171296,
+    "SM_KeepersHouse": 41808,
+    "SM_Kestrel": 105808,
+    "SM_Leaves": 144800,
+    "SM_LightStation": 96144,
+    "SM_LowerWard": 158832,
+    "SM_MainHall": 158784,
+    "SM_Ocean": 5741840,
+    "SM_Pantographs": 26880,
+    "SM_Petrel": 120704,
+    "SM_Platform": 40048,
+    "SM_PlatformFurniture": 76768,
+    "SM_QuayFixtures": 98576,
+    "SM_Railcar_A": 255392,
+    "SM_Railcar_B": 255424,
+    "SM_ReefStones": 5278352,
+    "SM_Sandbank": 11250752,
+    "SM_Signboard": 45408,
+    "SM_StationGarden": 272592,
+    "SM_Steps": 49552,
+    "SM_TimberJetty": 370896,
+    "SM_Time": 62288,
+    "SM_Tower": 137088,
+    "SM_Tracks": 75296,
+    "SM_Tunnel": 29296,
+    "SM_Viaduct": 44256,
+    "SM_Wall": 282448
+  }
+}

@@ -61,6 +61,8 @@ namespace Study.Meridian
             }
             Vector3 point=Eye+ray*near;
             Vector3 muzzle=ActiveBore.position;
+            Eject(Petal,muzzle,ActiveBore.forward*.21f,sidearm?.208f:.138f,sidearm?.082f:.067f,ShotTint);
+            Eject(Smoke,muzzle+ActiveBore.forward*.08f,Up*.36f+Aim*.23f,.081f,.25f,ShotTint,.18f);
             Trace(muzzle,point,sidearm?.049f:.026f,sidearm?.093f:.072f,ShotTint);
             Scatter(muzzle,Aim,sidearm?.37f:.21f,ShotTint,sidearm?11:6,.061f);
             if(sidearm)Trace(muzzle,point,.013f,.057f,Color.white);
@@ -68,18 +70,19 @@ namespace Study.Meridian
                 int damage=sidearm?(critical?228:108):(critical?59:31);
                 Damage(enemy,damage,critical,ray);
                 Sound("Ping",critical?.32f:.16f,critical?1.47f:1,Pan(point));
+                ImpactFx(point,-ray,critical);
                 Scatter(point,-ray,sidearm?1.48f:1.04f,critical?Plasma:ShotTint,sidearm?19:10,.22f);
-            }else if(near<113)Scatter(point,wall.normal,sidearm?1.12f:.71f,ShotTint,sidearm?16:8,.26f);
+            }else if(near<113){ImpactFx(point,wall.normal,false);Scatter(point,wall.normal,sidearm?1.12f:.71f,ShotTint,sidearm?16:8,.26f);}
         }
         void Damage(Sentinel e,int amount,bool critical,Vector3 dir,bool storm=false){
             if(!e.Alive)return;
             if(!storm){marker=.138f;crit=critical;}
             if(!storm||link%3==1)hitscan.Add(new HitNumber{value=amount,head=critical,storm=storm,
                 p=e.core.position+sight.transform.right*(storm?-1.2f:.24f+Shots%4*.12f),time=clock});
-            e.flash=.102f;e.hp=Mathf.Max(0,e.hp-amount);e.push+=Flat(dir).normalized*(e.Boss?.33f:1.1f);
+            e.Impact(dir,critical);e.flash=.102f;e.hp=Mathf.Max(0,e.hp-amount);e.push+=Flat(dir).normalized*(e.Boss?.33f:1.1f);
             if(e.hp>0)return;
             Kills++;charge=Mathf.Min(100,charge+(super>0?3:10));
-            e.death=.64f;Detonate(e.Center,e.Boss?5.2f:e.Air?1.38f:1.94f,Plasma,true);
+            e.death=.88f;Rupture(e);
             Sound("Shatter",.45f,e.Boss?.58f:.94f,Pan(e.Center));
             Sound("Blast",e.Boss?.81f:.34f,e.Boss?.7f:1.35f,Pan(e.Center));
         }
@@ -93,7 +96,8 @@ namespace Study.Meridian
         }
         void Toss(){
             var v=(Aim+Up*.21f).normalized*21.7f;
-            rounds.Add(new Orb{p=Eye+Aim*.25f,v=v,t=1.48f,grenade=true});
+            var hand=capsule.TransformPoint(new Vector3(.095f,.062f,.047f));
+            rounds.Add(new Orb{p=Clear(Eye,hand)?hand:Eye,v=v,t=1.48f,grenade=true});
         }
         void Frag(Vector3 p){
             Detonate(p,6.85f,Ion,true);shake=.185f;Sound("Blast",.94f,.97f,Pan(p));
@@ -142,15 +146,18 @@ namespace Study.Meridian
             }
             if(link%2==1)Sound("Pulse",.35f,1.22f,Pan(locks[0].Center));
         }
+        void Wreck(Sentinel e,float dt){
+            if(e.death<=0)return;
+            e.death=Down(e.death,dt);
+            if(e.death<=0){e.gameObject.SetActive(false);return;}
+            e.Collapse(dt);
+            if(e.death<=.42f&&e.death+dt>.42f)
+                Detonate(e.Center,e.Boss?4.3f:e.Air?1.22f:1.62f,Plasma,true);
+        }
         void MoveEnemies(float dt,bool attack){
             foreach(var e in foes){
                 if(!e)continue;
-                if(!e.Alive){
-                    e.death=Down(e.death,dt);
-                    if(e.death<=0){e.gameObject.SetActive(false);continue;}
-                    e.transform.position+=dt*(e.push-Up*1.2f);
-                    e.transform.Rotate(0,0,dt*143);e.transform.localScale=reserves[e.model].transform.localScale*Mathf.SmoothStep(.001f,1,e.death/.64f);continue;
-                }
+                if(!e.Alive){Wreck(e,dt);continue;}
                 Vector3 diff=Flat(Feet-e.Center);float dist=diff.magnitude;
                 var face=diff.normalized;var lateral=Vector3.Cross(Up,face);
                 e.stagger=Down(e.stagger,dt);
@@ -175,12 +182,14 @@ namespace Study.Meridian
                     if(step.magnitude<dt*.73f)step=lateral*dt*1.58f;
                 }
                 p+=step;p.x=Mathf.Clamp(p.x,-16.7f,16.7f);p.z=Mathf.Clamp(p.z,-15.2f,21.2f);
-                float gait=delta.magnitude/forward;
-                e.Pose(dt,gait,clock);
-                p.y=e.Air?e.anchor.y+Mathf.Sin(clock*2.1f+e.phase)*.49f:e.anchor.y+Mathf.Abs(Mathf.Sin(e.step))*gait*.102f;
+                float gait=Mathf.Clamp01(delta.magnitude/forward);
+                p.y=e.Air?e.anchor.y+Mathf.Sin(clock*2.1f+e.phase)*.41f:
+                    e.anchor.y-(e.Boss?.084f:.029f)*gait*(1+Mathf.Cos(e.step*2))-.098f*Mathf.Clamp01(e.stagger*4);
                 Vector3 look=-face;if(look.sqrMagnitude<.01f)look=Vector3.forward;
-                var rot=Quaternion.LookRotation(look)*Quaternion.Euler(e.Air?-12+3*Mathf.Sin(e.age*2):0,0,e.Air?-Vector3.Dot(lateral,delta)*5:0);
+                var rot=Quaternion.LookRotation(look);
                 e.transform.SetPositionAndRotation(p,Quaternion.Slerp(e.transform.rotation,rot,Damp(6.8f,dt)));
+                e.Pose(dt,step/Mathf.Max(.001f,dt),Eye);
+                if(e.Landed)Footfall(e);
                 if(!attack||e.stagger>0)continue;
                 e.fire-=dt;
                 if(e.wind>0){
@@ -195,6 +204,7 @@ namespace Study.Meridian
             }
         }
         void ShootBack(Sentinel e){
+            e.Discharge();
             bool salvo=e.Boss&&e.volley%2==0;
             Vector3 start=e.cannons[e.volley++%e.cannons.Length].position;
             int k=salvo?3:e.Boss?1:0;

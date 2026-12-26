@@ -10,7 +10,7 @@ namespace Study.Meridian
         float W,H;
         static readonly Color White=new Color(.94f,.985f,1),Cyan=new Color(.27f,.94f,1),Gold=new Color(1,.803f,.36f),Red=new Color(1,.285f,.123f),Panel=new Color(.024f,.069f,.115f,.82f);
         static readonly Color Violet=new Color(.77f,.66f,1f);
-        void OnDestroy(){if(face)Destroy(face);if(sprites)Destroy(sprites);}
+        void OnDestroy(){if(face)Destroy(face);if(sprites)Destroy(sprites);if(ash)Destroy(ash);if(beams)Destroy(beams);}
         static Color Fade(Color c,float a){c.a=a;return c;}
         void Box(float x,float y,float w,float h,Color c){
             GUI.color=c;GUI.DrawTexture(new Rect(x,y,w,h),Texture2D.whiteTexture);
@@ -44,6 +44,14 @@ namespace Study.Meridian
             float s=Mathf.Min(Screen.width/1440f,Screen.height/810f);
             W=Screen.width/s;H=Screen.height/s;float x=W*.5f,y=H*.5f;
             GUI.matrix=Matrix4x4.Scale(new Vector3(s,s,1));
+            if(inspecting){
+                Box(36,44,293,84,Panel);Box(36,44,4,84,Cyan);
+                Label("子午线  /  07     ·     先遣队员",57,68,17,Cyan);
+                Label("霜行者    MK. II",57,103,23,White,false,true);
+                Box(x-244,H-68,488,38,Panel);
+                Label("左键拖动旋转     ·     滚轮缩放     ·     V / Esc 返回",x,H-50,16,White,true);
+                GUI.matrix=matrix;GUI.color=old;return;
+            }
             if(wound>0)Box(0,0,W,H,new Color(1,.14f,.04f,wound*.49f));
             Box(34,35,277,81,Panel);Box(34,35,3,81,Cyan);Diamond(62,59,14,Cyan);Diamond(62,59,5,White);
             Label("子午线   /   07   ·   冰原中继站",84,59,17,White,false,true);
@@ -102,15 +110,15 @@ namespace Study.Meridian
             Box(W-151,H-46,91*(reload>0?1-reload/ReloadTime:(float)ammo/Mag),3,accent);
             if(!started){
                 Box(x-275,H-142,550,111,Panel);
-                Label("单击进入战斗",x,H-116,22,White,true,true);
+                Label("单击进入战斗      ·      V 查看装甲",x,H-116,22,White,true,true);
                 Label("1  步枪     ·     2  手炮     ·     滚轮切枪     ·     F  自动索敌",x,H-84,16,Gold,true);
                 Label("WASD 移动   ·   左键射击   ·   右键瞄准   ·   R 换弹   ·   Esc 暂停",x,H-58,16,Cyan,true);
             }
-            if(paused||Won||Failed){
+            if(paused||(Won&&victoryDelay<=0)||Failed){
                 Box(0,0,W,H,Fade(Panel,.54f));Box(x-274,y-97,548,193,Panel);Box(x-274,y-97,548,2,Won?Gold:Cyan);
                 Label(paused?"战术暂停":Won?"中继站已收复":"护盾已失效",x,y-34,33,Won?Gold:White,true,true);
                 Label(paused?"单击或按 Esc 继续":"击破 "+Kills+" 台敌机     ·     按 R 重新部署",x,y+23,18,White,true);
-                Label("1 / 2 切枪    Shift 冲刺    空格 跳跃    Q 手雷    F 自动索敌",x,y+63,15,Cyan,true);
+                Label("V 装甲    1 / 2 切枪    Shift 冲刺    空格 跳跃    Q 手雷    F 大招",x,y+63,15,Cyan,true);
             }
             GUI.matrix=matrix;GUI.color=old;
         }

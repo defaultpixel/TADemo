@@ -15,6 +15,7 @@
 | R | 换弹，打空自动装填。切枪可中断换弹。结算后按 R 重新部署 |
 | Q | 向准星方向抛出电浆手雷。撞到敌人立即引爆，撞上掩体短暂反弹再爆炸。冷却 6 秒 |
 | F | 风暴过载。开场满能量，持续 4 秒，期间减伤。每 0.25 秒自动锁定周围 32 米内最近的至多 3 名无遮挡敌人，可以攻击身后目标。大招期间允许瞄准、开火、换弹、切枪和使用手雷。随时间和击破充能，首领出场时补满 |
+| V | 全身装甲展示。按住左键拖动旋转，滚轮缩放。再按 V 或 Esc 返回。查看时战斗和技能倒计时暂停 |
 | Esc | 暂停并释放鼠标，再按或单击画面继续 |
 
 ## 武器
@@ -28,7 +29,10 @@
 - Meridian.unity 保存地形、天空、光照、后处理、碰撞、武器和开局敌人。进入 Play 后由 Meridian 脚本实例化敌人。
 - Resources/Meridian07/Comet.prefab 是手炮预制体，进入 Play 时挂在玩家相机下。Storm.prefab 是风暴过载的悬浮发射器。CometReport、CometSpin、CometLock 分别为射击、转轮、闭锁音效。
 - Scripts 包含输入、弹道、命中、敌人行为、动态网格、HUD 和音频控制。Inspector 中的 Sensitivity 可调整鼠标灵敏度。
-- Kestrel、Cell、Gauntlet 是本项目建模的脉冲步枪、电池和机械护臂。Prefabs 内还有侦察机、地面蛛形机甲、重装守卫。后两种使用附加蒙皮骨骼和运行时步态动画。
+- Kestrel 和 Cell 是脉冲步枪及电池。进入战斗时，Suit.cs 会隐藏旧 Gauntlet，挂上 Forearm、Palm 和 Capsule。Vanguard 是装甲展示使用的全身模型。第一人称战斗显示持枪手和护臂。
+- Prefabs 下的 Hunter、Warden、Bastion 分别是侦察机、四足机甲、重装首领，使用 Blender 制作的新网格。Sentinel.cs 控制翼片、头部跟踪、蓄力、开火、受击和倒地。地面单位采用两段式腿部逆向运动学，在世界坐标中记录足端落点。
+- Models/Sable 系列使用每个部件独立的关节和刚性蒙皮。Foundry 材质共用一组带金属度、光滑度、法线和自发光的装甲贴图。Blender 源文件另附，运行无需安装 Blender。
+- Cinders.cs 和 Shaders/Cinder 处理枪口焰、命中碎片、爆炸烟尘和落地冲击环。IonEffects.cs 将同帧的电弧、弹道和蓄力光束合成一张动态网格。
 - Shaders/Horizon 负责行星、环带、太阳和大气。Shaders/Ion 用于电弧、能量脉冲、冲击波和雪粒。PBR 材质使用 URP/Lit，遮罩图的 R 为金属度、G 为环境遮蔽、A 为光滑度。
 - 资源直接保存在当前目录，不需要导入其他示例工程。未改变原工程的启动场景或 Project Settings。
 
@@ -36,9 +40,11 @@
 
 - Mint CC0 模型，经过坐标、法线、材质转换和局部改装。https://mint.gg/free-3d-models/collection/robots-and-mechs 及 https://mint.gg/free-3d-models/collection/sci-fi-and-space
   - Ray / [Sci-Fi Energy Blaster Pistol](https://mint.gg/free-3d-models/sci-fi-energy-blaster-pistol)，手炮基础模型与贴图。另制转轮、瞄具、枪尾弹量指示器和护手。
+  - 以下三个条目对应保留的旧版敌方模型资源。当前预制体改用 Sable 系列。
   - Hunter / sci-fi-hover-drone
   - Warden / spider-tank-mech
   - Bastion / heavy-combat-mech
+  - 场景道具包括以下资源。
   - Pillar / sci-fi-tech-pillar
   - Helix / sci-fi-reactor-core
   - Barrel / sci-fi-fuel-barrel
