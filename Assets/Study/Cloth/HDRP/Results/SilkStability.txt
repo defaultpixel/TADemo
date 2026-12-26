@@ -1,0 +1,8 @@
+    Version:         Direct3D 12 [level 12.2]
+RESULT 96 fail=0 messages=0
+PROBE before frames=12 changed=1076610 invalid=0
+PROBE fixed frames=12 changed=0 invalid=0
+PROBE glossy frames=12 changed=0 invalid=0
+PROBE positive frames=12 changed=0 invalid=0
+PROBE maps frames=12 changed=0 invalid=0
+PROBE game frames=12 changed=0 invalid=0

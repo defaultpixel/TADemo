@@ -1,0 +1,7 @@
+Shader error in '': Parse error: syntax error, unexpected $undefined, expecting TVAL_ID or TVAL_VARREF at line 16
+Shader warning in '': _FORWARD_PLUS shader keyword has been deprecated. Please update your shaders to use _CLUSTER_LIGHT_LOOP shader keyword instead, otherwise shader compilation times may be negatively affected. at /Users/lzzy/AppData/Local/Temp/FabricReview63/Library/PackageCache/com.unity.render-pipelines.universal@029be7ffa662/ShaderLibrary/ForwardPlusKeyword.deprecated.hlsl(12)
+Shader error in '': Parse error: syntax error, unexpected $undefined, expecting TVAL_ID or TVAL_VARREF at line 18
+Shader warning in '': _FORWARD_PLUS shader keyword has been deprecated. Please update your shaders to use _CLUSTER_LIGHT_LOOP shader keyword instead, otherwise shader compilation times may be negatively affected. at /Users/lzzy/AppData/Local/Temp/FabricReview63/Library/PackageCache/com.unity.render-pipelines.universal@029be7ffa662/ShaderLibrary/ForwardPlusKeyword.deprecated.hlsl(12)
+RESULT 96 fail=0 messages=0
+PIPE Mobile_RPAsset (UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset) UniversalPipeline
+PIPE Mobile_RPAsset (UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset) UniversalPipeline

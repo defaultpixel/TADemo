@@ -1,0 +1,16 @@
+Unity 6000.3.28f1, Android build target, DX12 Editor. Native URP shadow filters. Atlas 1024.
+err = sum of absolute linear luminance differences vs. 4096 Medium at the same camera angle. large = number of pixels with difference >0.01.
+Old: Medium, depth bias 1, normal bias 1. Scene setting: Low, depth bias 0.5, normal bias 1.
+NATIVE CottonWool_0_Medium_1_1 err=638.73 large=21686
+NATIVE CottonWool_0_Low_0.5_1 err=380.49 large=12220
+NATIVE CottonWool_1_Medium_1_1 err=439.74 large=15520
+NATIVE CottonWool_1_Low_0.5_1 err=257.78 large=8615
+NATIVE Silk_0_Medium_1_1 err=470.42 large=12938
+NATIVE Silk_0_Low_0.5_1 err=274.44 large=7636
+NATIVE Silk_1_Medium_1_1 err=275.79 large=7452
+NATIVE Silk_1_Low_0.5_1 err=156.72 large=4285
+SHADOW mobileScene_CottonWool_fixed externalShadowPixels=55243 changedAtRest=0
+SHADOW mobileScene_CottonWool_NoFGD externalShadowPixels=55243 changedAtRest=0
+SHADOW mobileScene_Silk_fixed externalShadowPixels=49277 changedAtRest=0
+SHADOW mobileScene_Silk_NoFGD externalShadowPixels=49277 changedAtRest=0
+SHADOW mobileScene_Lit_native externalShadowPixels=61861 changedAtRest=0

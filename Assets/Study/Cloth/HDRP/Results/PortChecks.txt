@@ -1,0 +1,16 @@
+Unity 6000.3.28f1 / URP 17.3.0 / Android target / DX12 editor
+Properties verified against HDRP_Fabric_HLSL. CottonWool 23, Silk 24. Only _FabricFGD is internal.
+REF compares source surface sampling and HDRP EvaluateBSDF in the same URP scene with identical indirect lighting. Errors are linear RGB.
+PORT counts changed pixels between consecutive static frames in the full image.
+PNG previews use x/(1+x) and gamma encoding. Weave preview disables silk emission and applies twill to cotton.
+RESULT 120 fail=0 messages=0
+MAP Weave_Twill_TM (UnityEngine.Texture2D) WeavePattern01_F (UnityEngine.Texture2D)
+BIND CottonWool CottonWoolFGD (UnityEngine.Texture2D) energy=True
+BIND Silk SilkFGD (UnityEngine.Texture2D) energy=True
+REF default meanMaxRGB=1.6628167568109E-08 peak=0.0004882813 above0.01=0/842400
+PORT default frames=12 changed=0 invalid=0
+PORT source frames=12 changed=0 invalid=0
+REF weave meanMaxRGB=1.17013031034841E-08 peak=0.0002441406 above0.01=0/842400
+PORT weave frames=12 changed=0 invalid=0
+PORT extreme frames=12 changed=0 invalid=0
+PORT clip frames=12 changed=0 invalid=0

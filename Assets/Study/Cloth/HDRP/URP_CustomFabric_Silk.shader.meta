@@ -1,0 +1,10 @@
+fileFormatVersion: 2
+guid: fc879d8ee1c14d1eb4752de635783f9d
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures: []
+  nonModifiableTextures:
+  - _FabricFGD: {fileID: 2800000, guid: 5383dce6da559384385e13302c770d04, type: 2}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,9 @@
+RESULT 240 fail=0 messages=0
+LIGHT (0.63, 0.57, 0.53) Soft cloth Center: (-0.09, 1.52, 0.63), Extents: (1.03, 1.51, 0.64)
+SHADOW CottonWool_before externalShadowPixels=51069 changedAtRest=0
+SHADOW CottonWool_fixed externalShadowPixels=55794 changedAtRest=0
+SHADOW CottonWool_NoFGD externalShadowPixels=55793 changedAtRest=0
+SHADOW Silk_before externalShadowPixels=46180 changedAtRest=0
+SHADOW Silk_fixed externalShadowPixels=50331 changedAtRest=0
+SHADOW Silk_NoFGD externalShadowPixels=50336 changedAtRest=0
+SHADOW Lit_native externalShadowPixels=63801 changedAtRest=0

@@ -1,0 +1,15 @@
+Unity 6000.3 / URP 17.3 / DX12, Android target. Both paths compiled for D3D, Android GLES3 and Android Vulkan.
+REF compares linear HDR RGB in the same URP scene. source uses the silk preset with black emission. extreme sets anisotropy and maximum smoothness to 1.
+BIND False means no LUT property. Both NoFGD materials checked for FGD asset dependencies.
+RESULT 240 fail=0 messages=0
+BIND CottonWool False energy=True
+BIND Silk False energy=True
+REF default meanMaxRGB=0.000158624046774898 peak=0.003601074 above0.01=0/842400
+PORT default frames=12 changed=0 invalid=0
+REF source meanMaxRGB=7.5720871275986E-05 peak=0.0008544922 above0.01=0/842400
+PORT source frames=12 changed=0 invalid=0
+REF weave meanMaxRGB=5.75775117502819E-05 peak=0.0008544922 above0.01=0/842400
+PORT weave frames=12 changed=0 invalid=0
+REF extreme meanMaxRGB=0.00185864741985614 peak=0.02886963 above0.01=68931/842400
+PORT extreme frames=12 changed=0 invalid=0
+PORT clip frames=12 changed=0 invalid=0
