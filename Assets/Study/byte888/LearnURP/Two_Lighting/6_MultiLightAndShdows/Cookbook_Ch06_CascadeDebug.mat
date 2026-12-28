@@ -7,8 +7,8 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Cookbook_Ch05_WrapLighting
-  m_Shader: {fileID: 4800000, guid: 7734a8a79110c8a4fb8f54f0d6e1a20c, type: 3}
+  m_Name: Cookbook_Ch06_CascadeDebug
+  m_Shader: {fileID: 4800000, guid: 2376f1441c2a2184f99663909e291ac1, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -22,14 +22,15 @@ Material:
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
-    m_TexEnvs: []
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _AmbientStrength: 1
-    - _EnergyConserving: 0
-    - _Wrap: 0.5
+    - _TintStrength: 0.6
     m_Colors:
-    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
-    - _TerminatorTint: {r: 1, g: 0.81365484, b: 0.1981132, a: 1}
+    - _BaseColor: {r: 0.8, g: 0.8, b: 0.8, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

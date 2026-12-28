@@ -7,8 +7,8 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Cookbook_Ch05_HalfLambert
-  m_Shader: {fileID: 4800000, guid: ad29b3080e2313843934028733c1902a, type: 3}
+  m_Name: Cookbook_Ch05_Minnaert
+  m_Shader: {fileID: 4800000, guid: f458a55768dc832449e6c21d8ded6fa1, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -25,9 +25,10 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _AmbientStrength: 1
-    - _Power: 2
+    - _AmbientStrength: 0.18
+    - _Darkness: 0.45
+    - _MaxDiffuse: 4
     m_Colors:
-    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _BaseColor: {r: 0.58, g: 0.36, b: 0.28, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

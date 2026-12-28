@@ -1,121 +1,112 @@
-
-
-
-
-
-
-
-
-
-
-Shader "Cookbook/Ch05/Lambert"
+// 案例 6.6 级联阴影可视化：按像素所在的级联染色
+Shader "Cookbook/Ch06/CascadeDebug"
 {
     Properties
     {
-        [MainColor] _BaseColor("Base Color", Color) = (1, 1, 1, 1)
-        _AmbientStrength("Ambient Strength", Range(0, 1)) = 1
+        [MainTexture] _BaseMap("Base Map", 2D) = "white" {}
+        [MainColor] _BaseColor("Base Color", Color) = (0.8, 0.8, 0.8, 1)
+        _TintStrength("Tint Strength", Range(0, 1)) = 0.6
     }
 
     SubShader
     {
-        Tags
-        {
-            "RenderType" = "Opaque"
-            "RenderPipeline" = "UniversalPipeline"
-            "Queue" = "Geometry"
-        }
+        Tags { "RenderType"="Opaque" "RenderPipeline"="UniversalPipeline" "Queue"="Geometry" }
 
         HLSLINCLUDE
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
         CBUFFER_START(UnityPerMaterial)
-            half4 _BaseColor;
-            half _AmbientStrength;
+            float4 _BaseMap_ST;
+            half4  _BaseColor;
+            half   _TintStrength;
         CBUFFER_END
-
         ENDHLSL
 
         Pass
         {
             Name "ForwardLit"
-            Tags
-            {
-                "LightMode" = "UniversalForward"
-            }
+            Tags { "LightMode"="UniversalForward" }
 
             HLSLPROGRAM
-
             #pragma vertex vert
             #pragma fragment frag
-
+            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
+            #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+
+            TEXTURE2D(_BaseMap);
+            SAMPLER(sampler_BaseMap);
 
             struct Attributes
             {
                 float4 positionOS : POSITION;
                 float3 normalOS   : NORMAL;
+                float2 uv         : TEXCOORD0;
             };
 
             struct Varyings
             {
-                float4 positionHCS : SV_POSITION;
-                float3 normalWS    : TEXCOORD0;
+                float4 positionCS : SV_POSITION;
+                float2 uv         : TEXCOORD0;
+                float3 positionWS : TEXCOORD1;
+                float3 normalWS   : TEXCOORD2;
             };
 
             Varyings vert(Attributes input)
             {
                 Varyings output;
-                output.positionHCS = TransformObjectToHClip(input.positionOS.xyz);
-                // 法线要用“逆转置矩阵”变换，TransformObjectToWorldNormal 已经处理了非等比缩放
+                VertexPositionInputs pos = GetVertexPositionInputs(input.positionOS.xyz);
+                output.positionCS = pos.positionCS;
+                output.positionWS = pos.positionWS;
                 output.normalWS = TransformObjectToWorldNormal(input.normalOS);
+                output.uv = TRANSFORM_TEX(input.uv, _BaseMap);
                 return output;
             }
 
             half4 frag(Varyings input) : SV_Target
             {
-                // 插值后的法线长度不再是 1，必须重新归一化
-                half3 N = normalize(input.normalWS);
+                half3 albedo = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv).rgb * _BaseColor.rgb;
+                half3 normalWS = normalize(input.normalWS);
 
-                Light mainLight = GetMainLight();
-                // direction 指向光源; color 已经乘过 Intensity，是线性空间的 HDR 值
-                half3 radiance = mainLight.color * mainLight.distanceAttenuation;
+                Light mainLight = GetMainLight(TransformWorldToShadowCoord(input.positionWS));
+                half3 color = albedo * mainLight.color * mainLight.shadowAttenuation * saturate(dot(normalWS, mainLight.direction));
+                color += albedo * SampleSH(normalWS) * 0.4;
 
-                // 余弦定律：背光面 N·L < 0，必须截断到 0，否则会“吸收”别的光
-                half NdotL = saturate(dot(N, mainLight.direction));
-                half3 diffuse = _BaseColor.rgb * radiance * NdotL;
-
-                // 环境光：来自天空的球谐光照，第 8 章细讲。没有它，背光面会是纯黑
-                half3 ambient = _BaseColor.rgb * SampleSH(N) * _AmbientStrength;
-
-                return half4(diffuse + ambient, 1);
+                // ComputeCascadeIndex：依次判断像素是否落在 4 个“级联包围球”里，返回第一个命中的序号；
+                // 4 表示超出了所有级联（阴影距离之外）
+            #if defined(_MAIN_LIGHT_SHADOWS_CASCADE)
+                half cascade = ComputeCascadeIndex(input.positionWS);
+            #else
+                half cascade = 0;   // 只有一个级联时 URP 不会更新包围球数据，直接当作第 0 级
+            #endif
+                const half3 kCascadeColors[5] =
+                {
+                    half3(1.0, 0.25, 0.2), half3(0.25, 0.85, 0.3), half3(0.25, 0.45, 1.0), half3(1.0, 0.85, 0.2), half3(1, 1, 1)
+                };
+                half3 tint = kCascadeColors[(uint)cascade];
+                color = lerp(color, color * tint * 1.6, _TintStrength);
+                return half4(color, 1);
             }
-
             ENDHLSL
         }
 
-        // 手写 ShadowCaster：让物体向主光/点光阴影贴图写入深度（不复用 Unity 自带的 ShadowCasterPass.hlsl）
+        // 手写 ShadowCaster：让物体向主光/点光阴影贴图写入深度
         Pass
         {
             Name "ShadowCaster"
-            Tags
-            {
-                "LightMode" = "ShadowCaster"
-            }
+            Tags { "LightMode" = "ShadowCaster" }
 
             ZWrite On
             ZTest LEqual
             ColorMask 0
 
             HLSLPROGRAM
-
             #pragma vertex vert
             #pragma fragment frag
             #pragma multi_compile_vertex _ _CASTING_PUNCTUAL_LIGHT_SHADOW
 
-            // 仅使用 URP 提供的 ApplyShadowBias 工具函数
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Shadows.hlsl"
 
-            // URP 在渲染阴影贴图时设置的全局光照参数
             float3 _LightDirection;
             float3 _LightPosition;
 
@@ -136,18 +127,15 @@ Shader "Cookbook/Ch05/Lambert"
                 float3 positionWS = TransformObjectToWorld(input.positionOS.xyz);
                 float3 normalWS = TransformObjectToWorldNormal(input.normalOS);
 
-                // 点光/聚光阴影使用光源位置指向顶点的方向，方向光直接使用全局 _LightDirection
                 #if defined(_CASTING_PUNCTUAL_LIGHT_SHADOW)
                     float3 lightDirectionWS = normalize(_LightPosition - positionWS);
                 #else
                     float3 lightDirectionWS = _LightDirection;
                 #endif
 
-                // 应用阴影偏移，减少自阴影条纹（shadow acne）
                 positionWS = ApplyShadowBias(positionWS, normalWS, lightDirectionWS);
                 float4 positionHCS = TransformWorldToHClip(positionWS);
 
-                // 钳制到近裁剪面，避免方向光阴影贴图近平面之外的三角形被裁剪丢阴影
                 #if UNITY_REVERSED_Z
                     positionHCS.z = min(positionHCS.z, positionHCS.w * UNITY_NEAR_CLIP_VALUE);
                 #else
@@ -160,27 +148,21 @@ Shader "Cookbook/Ch05/Lambert"
 
             half4 frag(Varyings input) : SV_Target
             {
-                // 当前 Lambert 为纯色不透明材质，无需 Alpha Clip，直接写深度即可
                 return 0;
             }
-
             ENDHLSL
         }
 
-        // 手写 DepthOnly：供 URP 深度预通道 / _CameraDepthTexture 使用（不复用 Unity 自带的 DepthOnlyPass.hlsl）
+        // 手写 DepthOnly：供 URP 深度预通道 / _CameraDepthTexture 使用
         Pass
         {
             Name "DepthOnly"
-            Tags
-            {
-                "LightMode" = "DepthOnly"
-            }
+            Tags { "LightMode" = "DepthOnly" }
 
             ZWrite On
             ColorMask 0
 
             HLSLPROGRAM
-
             #pragma vertex vert
             #pragma fragment frag
 
@@ -205,23 +187,7 @@ Shader "Cookbook/Ch05/Lambert"
             {
                 return 0;
             }
-
             ENDHLSL
         }
-
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
