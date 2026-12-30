@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Crown
+  m_Shader: {fileID: 4800000, guid: ff439e4847223474a8c683c61370c5de, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 7506314328700112305, guid: 216c66c134f7ac94fb265c442e64d4f1, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Irradiance:
+        m_Texture: {fileID: 7506314328700112305, guid: 2ce50a39e412c5549abdcb4a212d9aa1, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _NormalMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Alpha: 0
+    - _CaptureLight: 1
+    - _Cull: 0
+    - _Cutoff: 0.3333
+    - _Dst: 0
+    - _Hair: 0
+    - _Probe: 0
+    - _Relief: 0
+    - _Roughness: 0.37
+    - _Skin: 0
+    - _Spec: 0.12
+    - _Src: 1
+    - _Write: 1
+    m_Colors:
+    - _Depth: {r: 7.8, g: 0.5, b: 0.023, a: 0.085}
+    - _LightUV: {r: 11.59276, g: 4.884892, b: -5.0950227, a: -0.74820143}
+    - _Tint: {r: 1, g: 1, b: 1, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

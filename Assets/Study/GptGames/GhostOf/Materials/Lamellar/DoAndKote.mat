@@ -1,0 +1,130 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: DoAndKote
+  m_Shader: {fileID: 4800000, guid: b8daa6bdaaf71e349832742162ac2231, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: -4842697562916790345, guid: d502a3674cae77540bfeba6ba1fc7498, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Bump:
+        m_Texture: {fileID: -4842697562916790345, guid: 48b4e5113bcf33946a571fc5073e575f, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Cavity:
+        m_Texture: {fileID: -4842697562916790345, guid: 392b16cf23803034b848aeb002e7bc3b, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FinishA:
+        m_Texture: {fileID: -4842697562916790345, guid: db120a870d9fc924dbec8012c3aa069d, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FinishB:
+        m_Texture: {fileID: -4842697562916790345, guid: d282b88a28f143e4c990ed5924ce3aad, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FinishC:
+        m_Texture: {fileID: -4842697562916790345, guid: d282b88a28f143e4c990ed5924ce3aad, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Lustre:
+        m_Texture: {fileID: -4842697562916790345, guid: 2394c9abeb3c71b4abe3835b67d09189, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Metal:
+        m_Texture: {fileID: -4842697562916790345, guid: 027e5691637b2c745be7fcd49238778a, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _NormalA:
+        m_Texture: {fileID: -4842697562916790345, guid: 89f69dc67ce88ed45a4a375518933d0b, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _NormalB:
+        m_Texture: {fileID: -4842697562916790345, guid: ae750e017a4be34418aea446ece006e6, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _NormalC:
+        m_Texture: {fileID: -4842697562916790345, guid: ae750e017a4be34418aea446ece006e6, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Reflectance:
+        m_Texture: {fileID: -4842697562916790345, guid: a3c06190c31e67745afd507e2f227d46, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RegionA:
+        m_Texture: {fileID: -4842697562916790345, guid: ea205c9027c54a346bcb5bad503fa7b3, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RegionB:
+        m_Texture: {fileID: -4842697562916790345, guid: 5e6f0812625833c4ebd3d3cb2a5735ad, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RegionC:
+        m_Texture: {fileID: -4842697562916790345, guid: 767882db7da73a4469fd6bf2a013df5d, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Response:
+        m_Texture: {fileID: -4842697562916790345, guid: da6f20f326a1e6640b4a31f499534306, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Studio:
+        m_Texture: {fileID: -4842697562916790345, guid: 6e476e92314860f49ad590eac4b0fcec, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _WeaveA:
+        m_Texture: {fileID: -4842697562916790345, guid: dadb85101aeebb54e98cf9d752317c4e, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _WeaveB:
+        m_Texture: {fileID: -4842697562916790345, guid: aebb0e3bc10f6d0449a155ee14bdbff4, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _WeaveC:
+        m_Texture: {fileID: -4842697562916790345, guid: aebb0e3bc10f6d0449a155ee14bdbff4, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Cull: 2
+    - _Cut: 0
+    - _Environment: 1
+    - _Glint: 1.25
+    - _Layers: 3
+    - _MetalStrength: 1
+    - _NormalScale: 1
+    - _Packed: 0
+    - _Part: 18
+    - _Pattern: 1
+    - _Roughness: 0.37
+    - _Sheen: 0.04
+    - _Softness: 0
+    - _Transfer: 1
+    - _WeaveStrength: 1
+    m_Colors:
+    - _Dye: {r: 1, g: 1, b: 1, a: 1}
+    - _UVA: {r: 5, g: 0, b: 0, a: 5}
+    - _UVB: {r: 13, g: 0, b: 0, a: 13}
+    - _UVC: {r: 11.31371, g: -11.31371, b: 11.31371, a: 11.31371}
+    - _UVMain: {r: 1, g: 0, b: 0, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

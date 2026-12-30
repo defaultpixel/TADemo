@@ -1,0 +1,88 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Brocade
+  m_Shader: {fileID: 4800000, guid: 3f9c87727deb9ed41984a1977f87455d, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 2450
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _Embroidery:
+        m_Texture: {fileID: 7506314328700112305, guid: e33ee5fe9e263c24faf781532e774b94, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Fabrics:
+        m_Texture: {fileID: -8448799675971118862, guid: 04dd5e3efdffce84a936c7d5f3130771, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Irradiance:
+        m_Texture: {fileID: 7506314328700112305, guid: 15f20625e1040fa458d25296a228388d, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Regions:
+        m_Texture: {fileID: 7506314328700112305, guid: 307da8c2be297234e9096a633db94698, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Silk:
+        m_Texture: {fileID: 7506314328700112305, guid: 2f711955966c5c24783f7397784742c9, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SilkNormal:
+        m_Texture: {fileID: 7506314328700112305, guid: 173dabbbd3acdba4abce1e1d830773fc, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Specular:
+        m_Texture: {fileID: 7506314328700112305, guid: a9f97020ec9be3a41951db704af42e81, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Surface:
+        m_Texture: {fileID: 7506314328700112305, guid: 599a917f4383b37489da67db57c455f6, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ThreadNormal:
+        m_Texture: {fileID: 7506314328700112305, guid: bd1c7cab167d04048bfffe58203b9341, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ThreadSpec:
+        m_Texture: {fileID: 7506314328700112305, guid: 720e70fd71c1dd34588921c0a31b9859, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _CaptureLight: 1
+    - _Cull: 0
+    - _Dst: 0
+    - _EmbroideryWeight: 1
+    - _Grazing: 1
+    - _Lustre: 1
+    - _NormalScale: 1
+    - _Opacity: 1
+    - _Probe: 0
+    - _Reflection: 1
+    - _Roughness: 0
+    - _Sheer: 0
+    - _Src: 1
+    - _Weave: 1
+    m_Colors:
+    - _Depth: {r: 7.6, g: 1, b: 0.023, a: 0.085}
+    - _LightUV: {r: 3.9054878, g: 1.2921028, b: -1.2942073, a: -0.19600381}
+    - _ThreadTint: {r: 1, g: 1, b: 1, a: 1}
+    - _Tint: {r: 1, g: 1, b: 1, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

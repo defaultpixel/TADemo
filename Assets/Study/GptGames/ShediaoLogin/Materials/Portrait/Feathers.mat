@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Feathers
+  m_Shader: {fileID: 4800000, guid: ff439e4847223474a8c683c61370c5de, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 7506314328700112305, guid: 8b16795d3926f8b45b9869c0e6b249f6, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Irradiance:
+        m_Texture: {fileID: 7506314328700112305, guid: 669f46baca3382e478fac8af44b339c9, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _NormalMap:
+        m_Texture: {fileID: 7506314328700112305, guid: aaea54429b1667a409dc3594a8249058, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Alpha: 0
+    - _CaptureLight: 1
+    - _Cull: 0
+    - _Cutoff: 0.6
+    - _Dst: 0
+    - _Hair: 0
+    - _Probe: 0
+    - _Relief: 1
+    - _Roughness: 0.56
+    - _Skin: 0
+    - _Spec: 0.028
+    - _Src: 1
+    - _Write: 1
+    m_Colors:
+    - _Depth: {r: 7.2, g: 1.8, b: 0.023, a: 0.085}
+    - _LightUV: {r: 1.7668966, g: 1.2715356, b: -0.42551723, a: -0.0917603}
+    - _Tint: {r: 1, g: 1, b: 1, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
