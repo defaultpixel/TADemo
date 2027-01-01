@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Garnet
+  m_Shader: {fileID: 4800000, guid: 5b10dbff1deb86f44a6e8a138afdadcf, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _Stitch:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Structure:
+        m_Texture: {fileID: 2800000, guid: b06a95b2643a8e849990ee50480ed1b5, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Wear:
+        m_Texture: {fileID: 2800000, guid: f9b73fc2ff30a3f4183cc47c8511baf1, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Contact: 1
+    - _Embroidery: 0
+    - _Gilding: 0.04
+    - _Links: 0
+    - _Metallic: 0.02
+    - _Pitch: 1
+    - _Relief: 0.87
+    - _Roughness: 0.66
+    - _StudioPower: 1
+    - _Weathering: 1
+    - _Weave: 0
+    m_Colors:
+    - _Pigment: {r: 0.31764707, g: 0.08235294, b: 0.101960786, a: 1}
+    - _Thread: {r: 0.79607844, g: 0.69803923, b: 0.49019608, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
