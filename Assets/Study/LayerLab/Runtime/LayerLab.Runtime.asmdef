@@ -1,0 +1,6 @@
+{
+    "name": "LayerLab.Runtime",
+    "rootNamespace": "LayerLab",
+    "references": ["Unity.InputSystem", "UnityEngine.UI"],
+    "autoReferenced": true
+}

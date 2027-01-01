@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e4742bbef0e97c4d827b65a6c2507eb, type: 3}
+  m_Name: 01_Copper
+  m_EditorClassIdentifier: LayerLab.Runtime::LayerLab.LayerGraph
+  title: "\u5355\u5C42\u94DC"
+  english: Copper
+  mediumBudget: 2
+  initialBlend: 1
+  initialVarnish: 1
+  pattern: {fileID: 0}
+  slopes: {fileID: 0}
+  studio: {fileID: 8900000, guid: 69040dd9cbba6da48b9009f61d03f21f, type: 2}
+  nodes:
+  - label: "\u91D1\u5C5E\u94DC"
+    operation: 0
+    a: -1
+    b: -1
+    priority: 5
+    color: {r: 0.9529412, g: 0.6784314, b: 0.5176471, a: 1}
+    metallic: 1
+    roughness: 0.34
+    relief: 0
+    variation: 0
+    anisotropy: 0
+    fuzz: 0
+    ior: 1.5
+    thickness: 0.65
+    mask: 0
+    invert: 0
+    amount: 1
+    dial: 0
+  output: 0
+  compiled: {fileID: 2100000, guid: d610b99153e9f874dbf17ee7073b1320, type: 2}
+  generatedKey: 01_Copper
+  costs:
+  - closures: 1
+    textureReads: 0
+    groups: A
+  - closures: 1
+    textureReads: 0
+    groups: A
+  - closures: 1
+    textureReads: 0
+    groups: A
+  labels:
+  - "\u91D1\u5C5E\u94DC"
+  swatches:
+  - {r: 0.9529412, g: 0.6784314, b: 0.5176471, a: 1}

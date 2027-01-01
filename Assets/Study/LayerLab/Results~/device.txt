@@ -1,0 +1,6 @@
+NVIDIA GeForce RTX 4070 Ti SUPER
+Direct3D 11.0 [level 11.1]
+Unity 6000.7.1f1
+Quality Mobile
+Preview camera, linear ARGBHalf 1536x1536, 1 sample, no post, no UI, single sphere
+Camera.Render, 24 warmup ticks + 30 valid samples x 4 rounds per tier.

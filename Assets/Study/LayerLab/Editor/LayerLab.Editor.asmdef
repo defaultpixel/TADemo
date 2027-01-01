@@ -1,0 +1,7 @@
+{
+    "name": "LayerLab.Editor",
+    "rootNamespace": "LayerLab.Editor",
+    "references": ["LayerLab.Runtime"],
+    "includePlatforms": ["Editor"],
+    "autoReferenced": true
+}

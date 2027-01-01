@@ -1,0 +1,154 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e4742bbef0e97c4d827b65a6c2507eb, type: 3}
+  m_Name: 03_Enamel
+  m_EditorClassIdentifier: LayerLab.Runtime::LayerLab.LayerGraph
+  title: "\u6390\u4E1D\u73D0\u7405"
+  english: Enamel
+  mediumBudget: 2
+  initialBlend: 1
+  initialVarnish: 1
+  pattern: {fileID: 2800000, guid: a37614a5922cbfe4784c11193e277f45, type: 3}
+  slopes: {fileID: 2800000, guid: 2f79e0e797d03b24fbadb46a823a7ae2, type: 3}
+  studio: {fileID: 8900000, guid: 69040dd9cbba6da48b9009f61d03f21f, type: 2}
+  nodes:
+  - label: "\u7EC0\u9752"
+    operation: 0
+    a: -1
+    b: -1
+    priority: 5
+    color: {r: 0.03529412, g: 0.15294118, b: 0.27450982, a: 1}
+    metallic: 0.25
+    roughness: 0.47
+    relief: 0.53
+    variation: 0.75
+    anisotropy: 0
+    fuzz: 0
+    ior: 1.5
+    thickness: 0.65
+    mask: 0
+    invert: 0
+    amount: 1
+    dial: 0
+  - label: "\u5B54\u96C0\u84DD"
+    operation: 0
+    a: -1
+    b: -1
+    priority: 5
+    color: {r: 0.03137255, g: 0.45882353, b: 0.45882353, a: 1}
+    metallic: 0.24
+    roughness: 0.395
+    relief: 0.32
+    variation: 0.78
+    anisotropy: 0
+    fuzz: 0
+    ior: 1.5
+    thickness: 0.65
+    mask: 0
+    invert: 0
+    amount: 1
+    dial: 0
+  - label: "\u91C9\u8272"
+    operation: 1
+    a: 0
+    b: 1
+    priority: 4
+    color: {r: 0.66, g: 0.4, b: 0.19, a: 1}
+    metallic: 0
+    roughness: 0.4
+    relief: 0.65
+    variation: 0.35
+    anisotropy: 0
+    fuzz: 0
+    ior: 1.5
+    thickness: 0.65
+    mask: 2
+    invert: 0
+    amount: 1
+    dial: 0
+  - label: "\u6390\u4E1D\u91D1"
+    operation: 0
+    a: -1
+    b: -1
+    priority: 5
+    color: {r: 1, g: 0.7294118, b: 0.32941177, a: 1}
+    metallic: 1
+    roughness: 0.305
+    relief: 0.405
+    variation: 0.85
+    anisotropy: 0.25
+    fuzz: 0
+    ior: 1.5
+    thickness: 0.65
+    mask: 0
+    invert: 0
+    amount: 1
+    dial: 0
+  - label: "\u91D1\u7EBF"
+    operation: 1
+    a: 2
+    b: 3
+    priority: 4
+    color: {r: 0.66, g: 0.4, b: 0.19, a: 1}
+    metallic: 0
+    roughness: 0.4
+    relief: 0.65
+    variation: 0.35
+    anisotropy: 0
+    fuzz: 0
+    ior: 1.5
+    thickness: 0.65
+    mask: 1
+    invert: 0
+    amount: 1
+    dial: 1
+  - label: "\u900F\u660E\u91C9"
+    operation: 2
+    a: 4
+    b: -1
+    priority: 9
+    color: {r: 0.9607843, g: 0.98039216, b: 1, a: 1}
+    metallic: 0
+    roughness: 0.145
+    relief: 0.135
+    variation: 0.35
+    anisotropy: 0
+    fuzz: 0
+    ior: 1.52
+    thickness: 0.46
+    mask: 0
+    invert: 0
+    amount: 1
+    dial: 2
+  output: 5
+  compiled: {fileID: 2100000, guid: 42de40f2e4fc00644a81688b5e0fce33, type: 2}
+  generatedKey: 03_Enamel
+  costs:
+  - closures: 4
+    textureReads: 2
+    groups: A / B / C / D
+  - closures: 2
+    textureReads: 2
+    groups: ABC / D
+  - closures: 1
+    textureReads: 1
+    groups: ABCD
+  labels:
+  - "\u7EC0\u9752"
+  - "\u5B54\u96C0\u84DD"
+  - "\u6390\u4E1D\u91D1"
+  - "\u900F\u660E\u91C9"
+  swatches:
+  - {r: 0.03529412, g: 0.15294118, b: 0.27450982, a: 1}
+  - {r: 0.03137255, g: 0.45882353, b: 0.45882353, a: 1}
+  - {r: 1, g: 0.7294118, b: 0.32941177, a: 1}
+  - {r: 0.9607843, g: 0.98039216, b: 1, a: 1}
